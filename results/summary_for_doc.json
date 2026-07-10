@@ -1,0 +1,68 @@
+{
+  "fraud_rate_pct": 1.2,
+  "n_transactions": 25000,
+  "n_accounts": 2500,
+  "n_rings": 14,
+  "gate": {
+    "roc_auc": 0.983,
+    "pr_auc": 0.813,
+    "precision_default": 30.8,
+    "recall_default": 91.4,
+    "f1_default": 46.0,
+    "fp_per_10k_default": 381.3,
+    "inference_ms": 0.00716
+  },
+  "gate_f1opt": {
+    "threshold": 0.93,
+    "precision_pct": 65.3,
+    "recall_pct": 78.4,
+    "f1_pct": 71.2,
+    "fp_per_10k": 77.3,
+    "true_positives": 109,
+    "false_positives": 58,
+    "false_negatives": 30
+  },
+  "gate_high_recall": {
+    "threshold": 0.55,
+    "precision_pct": 33.3,
+    "recall_pct": 90.6
+  },
+  "random_forest": {
+    "roc_auc": 0.989,
+    "pr_auc": 0.78,
+    "precision_pct": 96.4,
+    "recall_pct": 19.4,
+    "f1_pct": 32.3
+  },
+  "logistic_regression": {
+    "roc_auc": 0.726,
+    "pr_auc": 0.163,
+    "precision_pct": 6.4,
+    "recall_pct": 54.7,
+    "f1_pct": 11.4
+  },
+  "gradient_boosting": {
+    "roc_auc": 0.98,
+    "pr_auc": 0.824,
+    "precision_pct": 88.8,
+    "recall_pct": 62.6,
+    "f1_pct": 73.4
+  },
+  "adversarial": {
+    "baseline_recall_pct": 91.4,
+    "gaussian_eps_1_5_recall_pct": 92.1,
+    "mimicry_alpha_25_recall_pct": 76.3,
+    "mimicry_alpha_50_recall_pct": 40.3,
+    "mimicry_alpha_75_recall_pct": 1.4
+  },
+  "explainability": {
+    "top_features": [
+      "V8",
+      "V1",
+      "V12",
+      "V4"
+    ],
+    "n_communities_detected": 44,
+    "n_accounts_in_rings": 141
+  }
+}

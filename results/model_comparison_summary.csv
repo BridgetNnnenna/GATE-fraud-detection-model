@@ -1,0 +1,5 @@
+Model,Precision,Recall,F1,ROC_AUC,PR_AUC,FP_per_10k_txns,TruePositives,FalseNegatives,FalsePositives,Fit_time_sec,Inference_ms_per_txn
+A_Tabular_Baseline (Logistic Regression),0.0635,0.5468,0.1139,0.726,0.1632,1493.33,76,63,1120,0.017,5e-05
+B_Tabular_Baseline (Random Forest),0.9643,0.1942,0.3234,0.9888,0.78,1.33,27,112,1,11.002,0.01159
+C_Tabular+Temporal (Gradient Boosting),0.8878,0.6259,0.7342,0.9795,0.8241,14.67,87,52,11,35.156,0.00154
+"D_GATE_Hybrid (Tabular+Temporal+Graph, stacked ensemble)",0.3075,0.9137,0.4601,0.9828,0.8126,381.33,127,12,286,56.512,0.00716
