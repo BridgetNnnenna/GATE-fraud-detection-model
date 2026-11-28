@@ -1,83 +1,51 @@
-# GATE: Graph-Augmented Temporal Ensemble
+# GATE Version 2.0: Explainable Financial-Crime Screening Research
 
-**Explainable, hybrid AI architecture for real-time fraud detection and anti-money-laundering (AML) compliance**
+**Author:** Bridget Nnenna Chukwu | **Status:** independent exploratory research, November 12, 2026
 
-This repository contains the full implementation, training pipeline, and evaluation code for the GATE model, developed as part of ongoing independent research into explainable artificial intelligence for financial fraud detection and AML compliance in the U.S. financial services sector. It is submitted as supporting technical evidence for a proposed research endeavor in this field, and accompanies a full technical white paper (see `docs/`).
+GATE investigates whether engineered transaction, temporal and network indicators contribute useful, explainable evidence for financial-crime screening. **Version 2.0** is a critical empirical reassessment of the original synthetic GATE prototype and includes retrospective studies on public Elliptic and Elliptic2 Bitcoin benchmarks.
 
-## What this repository demonstrates
+**Read the full [Version 2.0 manuscript text](docs/GATE_Version_2_0_Manuscript_TEXT.md)** and its [SSRN record](https://ssrn.com/abstract=7078198). The original Version 1.0 synthetic research and code are preserved under `src/`, `results/`, `figures/` and `docs/GATE_Model_White_Paper.pdf`.
 
-- A working, end-to-end, hybrid fraud/AML detection pipeline combining:
-  - **Graph-theoretic network features** (an interpretable, auditable stand-in for a trained Graph Neural Network) — degree, PageRank, clustering coefficient, community detection, and a custom **Subgraph Density Asymmetry Score** designed to flag money-laundering ring topology
-  - **Temporal/behavioral features** (an interpretable stand-in for a trained LSTM) — transaction velocity, time-since-last-transaction, deviation from an account's own behavioral baseline
-  - A **stacked ensemble classifier** (Random Forest + Gradient Boosting + MLP, combined via logistic regression meta-learning)
-  - A **dual explainability layer** — permutation importance and exact Shapley-value attribution, computed independently and cross-validated against each other
-- A rigorous **temporal (walk-forward) evaluation methodology**, avoiding the data leakage that random k-fold cross-validation introduces in time-series fraud data
-- **Adversarial robustness testing**, including honest disclosure of a measured vulnerability to targeted mimicry attacks
-- Full reproducibility: every number reported in the accompanying white paper traces to code in this repository, run against a fixed random seed
+## Selected reported results
 
-## Key results
+| Evaluation | Average precision (AP) |
+|---|---:|
+| Original V1 synthetic GATE stack | 0.8126 |
+| Original V1 synthetic Gradient Boosting comparator | 0.8241 |
+| V2 Elliptic local-only LightGBM (93 attributes; three-seed mean) | 0.5282 |
+| V2 Elliptic graph descriptors only (four features) | 0.0564 |
+| V2 Elliptic combined local + graph features | 0.5284 |
 
-| Model | ROC-AUC | PR-AUC | Precision (F1-opt.) | Recall (F1-opt.) |
-|---|---|---|---|---|
-| Logistic Regression (tabular only) | 0.726 | 0.163 | — | — |
-| Random Forest (tabular only) | 0.989 | 0.780 | — | — |
-| Gradient Boosting (tabular+temporal) | 0.979 | 0.824 | — | — |
-| **GATE Hybrid (tabular+temporal+graph)** | **0.983** | **0.813** | **65.3%** | **78.4%** |
+The matched Elliptic results do **not** establish consistent meaningful gains from graph descriptors. Different V2 research studies test **distinct implementations**, not a single unchanged deployed GATE model.
 
-Full metrics, confusion matrices, and threshold sweep data are in `results/`.
+## Critical methodological disclosures
 
-## Important disclosure on data
+- The original V1 experiment is **synthetic**; its model was not trained on institutional banking records.
+- V1 engineered graph and temporal descriptors; it did **not** train an LSTM or GNN.
+- The original V1 analysis involved full-graph feature computation before splitting over time and selected a threshold using test labels. Thus the earlier prospective-performance language requires qualification.
+- Original Shapley attribution was restricted to selected features and sampled transactions. It was **not** independent validation of every alert or of investigators' ability to use explanations.
+- V2 public Bitcoin benchmark work is retrospective and exploratory, including previously inspected test periods.
+- No U.S. bank pilot, real-time deployment, verified SAR outcomes, reduction in false-alert workload, or operating-cost savings have been demonstrated.
+- V2 code and source artifacts from distinct experiments need a dataset/provenance check for full independent reproduction.
 
-This environment had no access to licensed institutional transaction data or to live downloads of the public benchmark datasets referenced in the literature (the Kaggle/ULB European Credit Card Fraud dataset and the Elliptic Bitcoin AML dataset). All data used here is **synthetically generated** (`src/01_generate_data.py`), constructed to mirror the documented statistical structure, schema, and known typological patterns (fraud class imbalance, laundering-ring fan-in/fan-out topology) of those benchmarks and of real-world fraud/AML behavior as described in the academic and regulatory literature.
+## Repository organization
 
-This is disclosed here, in the white paper, and in every document that cites this work, as a **prototype validation of the model architecture and methodology** — not a claim of production-scale institutional validation. The next stage of this research is validation against real, licensed, or institutionally sandboxed transaction data. See the white paper's "Limitations and Future Validation Plan" section for full detail.
+- `src/`, `data/`, `results/`, `figures/`: **Original V1 synthetic prototype**, retained for research traceability
+- `docs/GATE_Model_White_Paper.pdf`: original historical V1 paper, not current scientific conclusion
+- `docs/GATE_Version_2_0_Manuscript_TEXT.md`: text copy of the final November 12 V2 manuscript
+- `V2_RESEARCH_SUMMARY.md`: updated research summary and next steps
+- `CHANGELOG.md`: version history
 
-## Repository structure
+The separately prepared **complete Version 2.0 ZIP** contains selected study scripts/results and the formatted PDF; those assets are not all incorporated into the current repository commit. Do not interpret this README change as a complete GitHub replication release.
 
-```
-gate-model-repo/
-├── src/                          Pipeline scripts, run in numerical order
-│   ├── 01_generate_data.py       Synthetic transaction + account-graph data generation
-│   ├── 02_feature_engineering.py Temporal/behavioral + graph-theoretic feature engineering
-│   ├── 03_train_evaluate.py      Trains all 4 models, temporal holdout evaluation
-│   ├── 04_threshold_analysis.py  Operating-point (decision threshold) optimization
-│   ├── 05_explainability.py      Permutation importance + exact Shapley value computation
-│   ├── 06_adversarial_test.py    Adversarial robustness testing (perturbation + mimicry attacks)
-│   └── 07_generate_figures.py    Generates all figures used in the white paper
-├── data/                         Small reference files (ground-truth ring membership)
-│                                 NOTE: large generated CSVs are not tracked in git (see below)
-│                                 — run 01_generate_data.py to regenerate them exactly
-├── results/                      All evaluation outputs (metrics, threshold sweeps, Shapley values)
-├── figures/                      All figures from the white paper (PNG)
-└── docs/                         Technical white paper (PDF)
-```
+## Research plans
 
-## Reproducing these results
+Future work aims to improve chronological evaluation, matched baselines, investigator-oriented explanations and robustness; pursue independent replication; and, where appropriately authorized, evaluate institutional data. These are plans, not completed agreements.
 
-```bash
-pip install pandas numpy scikit-learn networkx matplotlib scipy
+## Citation
 
-python src/01_generate_data.py           # generates data/transactions.csv, account_graph.gexf, etc.
-python src/02_feature_engineering.py     # generates data/model_ready_dataset.csv
-python src/03_train_evaluate.py          # trains all models, writes results/
-python src/04_threshold_analysis.py      # operating-point analysis
-python src/05_explainability.py          # permutation importance + Shapley values
-python src/06_adversarial_test.py        # adversarial robustness tests
-python src/07_generate_figures.py        # regenerates all figures
-```
-
-All scripts use a fixed random seed (`RNG_SEED = 42`), so results are exactly reproducible.
-
-## Notable validation finding
-
-As an internal sanity check during development, four features were deliberately given an injected statistical fraud signal during synthetic data generation (unknown to the explainability methods at analysis time). Both permutation importance and exact Shapley-value attribution — computed independently, using different underlying mathematics — correctly and exclusively identified those same four features as the dominant drivers of the model's classifications. This cross-method agreement is direct evidence of explanation fidelity: the explainability layer is describing what the model is actually doing, not producing plausible-looking but disconnected output. Full detail in the white paper, Section 7.
-
-## Author
-
-Bridget Nnenna Chukwu
-M.S., Agribusiness and Applied Economics, North Dakota State University
-Independent research in explainable AI for financial fraud detection and AML compliance
+Chukwu, B. N. (2026). *GATE: A Graph-Augmented Temporal Ensemble for Explainable Financial-Crime Screening: Empirical reassessment using retrospective Bitcoin benchmarks and controlled graph ablations*. Independent working paper, Version 2.0. https://ssrn.com/abstract=7078198
 
 ## License
 
-MIT License — see `LICENSE`.
+Original source code: MIT. External datasets are subject to their own applicable terms.
