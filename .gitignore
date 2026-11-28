@@ -1,0 +1,23 @@
+# Generated and private data; public research datasets require independent licensing review
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+.DS_Store
+*.log
+# Never commit account-level bank data or proprietary input data
+**/private_data/
+**/bank_data/
+**/raw_datasets/
+**/credentials/
+*.key
+*.pem
+# Reproducible caches and model arrays (not portable by default)
+*.pkl
+*.pickle
+*.joblib
+# Existing tracked files are retained; these rules apply to new untracked files.

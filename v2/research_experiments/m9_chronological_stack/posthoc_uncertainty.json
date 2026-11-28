@@ -1,0 +1,35 @@
+[
+  {
+    "comparison": "Stack-165 vs HGB-165",
+    "observed_difference_AP": 0.007875186449560867,
+    "n_bootstraps": 1200,
+    "n_time_step_blocks": 8,
+    "interval_95": [
+      -0.009884104033990763,
+      0.021721597987360747
+    ],
+    "warning": "exploratory, only 8 time steps, previously studied test set"
+  },
+  {
+    "comparison": "Stack-165 vs RF-165",
+    "observed_difference_AP": 0.0023943960529055897,
+    "n_bootstraps": 1200,
+    "n_time_step_blocks": 8,
+    "interval_95": [
+      -0.0007019378238715124,
+      0.006834182435173648
+    ],
+    "warning": "exploratory, only 8 time steps, previously studied test set"
+  },
+  {
+    "comparison": "Stack+Graph+SDAS vs Stack-165",
+    "observed_difference_AP": -0.0026198385377272926,
+    "n_bootstraps": 1200,
+    "n_time_step_blocks": 8,
+    "interval_95": [
+      -0.007459921853511173,
+      0.0015487338233134834
+    ],
+    "warning": "exploratory, only 8 time steps, previously studied test set"
+  }
+]

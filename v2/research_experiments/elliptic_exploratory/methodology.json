@@ -1,0 +1,13 @@
+{
+  "dataset": "Elliptic Bitcoin Dataset",
+  "task": "labeled transaction classification",
+  "evaluation": "end-of-time-step retrospective, not real-time",
+  "split": "time_step <=34 train; 35-41 validation; >=42 test",
+  "labels": "1 illicit, 2 licit; unknown excluded from supervised evaluation",
+  "sdas": "component-density proxy, NOT original SDAS and NOT a trained GNN",
+  "limits": [
+    "Graph includes current time-step edges; cannot claim prediction at transaction arrival",
+    "Original Elliptic feature columns may include graph-derived aggregate features; inspect provenance",
+    "Temporal concept drift and class distribution differences affect results"
+  ]
+}

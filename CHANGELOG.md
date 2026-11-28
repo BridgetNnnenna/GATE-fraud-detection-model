@@ -1,14 +1,16 @@
 # Changelog
 
-## Version 2.0 — November 12, 2026 working paper
+## 2.0 — 2026-11-12 working paper; GitHub package prepared 2026-11-28
 
-- Reassessed original synthetic GATE implementation with documented empirical and methodological limitations.
-- Added exploratory Elliptic transaction and Elliptic2 subgraph benchmark analysis.
-- Reported matched comparisons and documented non-improvements from several graph methods.
-- Clarified prevalence calculations, graph feature timing, threshold selection and scope of explainability evidence.
-- Reframed claims as exploratory independent research, **not** a production or independently replicated model.
-- Preserved original Version 1.0 code, white paper and results for traceability.
+- Added current empirical reassessment manuscript (SSRN abstract 7078198).
+- Separated V1 synthetic implementation and original white paper from later Elliptic/Elliptic2 exploratory research.
+- Disclosed V1 full-graph temporal leakage and same-test-set threshold selection.
+- Corrected V1 full sample vs test-set class prevalence and clarified AP metric.
+- Added matched three-seed LightGBM table showing no reliable increment from tested graph descriptors.
+- Qualified original explainability claims, graph/GNN and temporal/LSTM terminology, real-time claims, and operational applicability.
+- Added provenance for selected code and small research outputs; excluded raw datasets and large feature caches.
+- Retained V1 scripts, figures, original README and results for a transparent change record.
 
-## Version 1.0 — Original synthetic GATE prototype
+## 1.0 — Original synthetic research prototype
 
-Historical source is preserved in `src/`, `results/`, `figures/`, `data/` and `docs/GATE_Model_White_Paper.pdf`.
+Original synthetic fraud/AML prototype, white paper and accompanying source scripts. Preserved under the existing `src/`, `results/`, `figures/`, `data/`, and original white paper paths; historical README copied to `legacy/README_v1_original.md`.

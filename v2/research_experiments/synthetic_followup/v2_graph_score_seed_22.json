@@ -1,0 +1,43 @@
+{
+  "seed": 22,
+  "method": "Optimized benchmark: Louvain modularity communities (seed 42) replacing slow greedy-modularity algorithm; prior-only graph snapshots every 5000 transactions; simplified original-inspired SDAS; no transaction labels in graph features; matched learner; 60/20/20 chronological split",
+  "caution": "NOT production validation; benchmark synthetic fraud graph patterns are engineered; community topology snapshots delayed; original full static model is not reproduced",
+  "results": {
+    "tabular": {
+      "features": 15,
+      "ROC_AUC": 0.9132394651539708,
+      "PR_AUC": 0.4074193226536125,
+      "threshold_from_validation": 0.3000000000000001,
+      "test_F1": 0.40404040404040403,
+      "precision_at_top_1pct": 0.48,
+      "recall_at_top_1pct": 0.375
+    },
+    "tabular_plus_graph_primitives": {
+      "features": 20,
+      "ROC_AUC": 0.8982475688816857,
+      "PR_AUC": 0.4054190670918445,
+      "threshold_from_validation": 0.15000000000000002,
+      "test_F1": 0.3708609271523179,
+      "precision_at_top_1pct": 0.44,
+      "recall_at_top_1pct": 0.34375
+    },
+    "tabular_plus_SDAS": {
+      "features": 16,
+      "ROC_AUC": 0.9016505014181524,
+      "PR_AUC": 0.39688739523847444,
+      "threshold_from_validation": 0.3000000000000001,
+      "test_F1": 0.37894736842105264,
+      "precision_at_top_1pct": 0.44,
+      "recall_at_top_1pct": 0.34375
+    },
+    "tabular_plus_primitives_and_SDAS": {
+      "features": 21,
+      "ROC_AUC": 0.8912517726904376,
+      "PR_AUC": 0.41123842063383476,
+      "threshold_from_validation": 0.3000000000000001,
+      "test_F1": 0.4158415841584158,
+      "precision_at_top_1pct": 0.42,
+      "recall_at_top_1pct": 0.328125
+    }
+  }
+}

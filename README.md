@@ -1,51 +1,51 @@
-# GATE Version 2.0: Explainable Financial-Crime Screening Research
+# GATE: Graph-Augmented Temporal Ensemble — Version 2.0
 
-**Author:** Bridget Nnenna Chukwu | **Status:** independent exploratory research, November 12, 2026
+**Independent research working paper and exploratory reproducibility archive**  
+**Author:** Bridget Nnenna Chukwu  
+**Manuscript date:** November 12, 2026  
+**SSRN abstract:** https://ssrn.com/abstract=7078198
 
-GATE investigates whether engineered transaction, temporal and network indicators contribute useful, explainable evidence for financial-crime screening. **Version 2.0** is a critical empirical reassessment of the original synthetic GATE prototype and includes retrospective studies on public Elliptic and Elliptic2 Bitcoin benchmarks.
+> **Research status:** This is an exploratory retrospective study, not an operational fraud detection product. There is no U.S. bank deployment, independent confirmatory validation, demonstrated real-time performance, measured reduction in financial crime, or proven investigator usability.
 
-**Read the full [Version 2.0 manuscript text](docs/GATE_Version_2_0_Manuscript_TEXT.md)** and its [SSRN record](https://ssrn.com/abstract=7078198). The original Version 1.0 synthetic research and code are preserved under `src/`, `results/`, `figures/` and `docs/GATE_Model_White_Paper.pdf`.
+## What this repository contains
 
-## Selected reported results
+GATE examines whether financial transaction attributes, temporal summaries, and network-derived information improve financial-crime screening, and how such predictions might be evaluated and explained. Version 2.0 **reassesses and qualifies** the earlier synthetic prototype, rather than asserting that graph complexity always adds value.
 
-| Evaluation | Average precision (AP) |
-|---|---:|
-| Original V1 synthetic GATE stack | 0.8126 |
-| Original V1 synthetic Gradient Boosting comparator | 0.8241 |
-| V2 Elliptic local-only LightGBM (93 attributes; three-seed mean) | 0.5282 |
-| V2 Elliptic graph descriptors only (four features) | 0.0564 |
-| V2 Elliptic combined local + graph features | 0.5284 |
+The authoritative report is **[GATE Version 2.0 manuscript](docs/GATE_Version_2_0_Manuscript_2026-11-12.pdf)**. See [V2 overview](v2/README.md) for research code scope, provenance, known limitations, and dataset setup. See [research result summary](v2/RESULTS_SUMMARY.md) for properly matched comparisons.
 
-The matched Elliptic results do **not** establish consistent meaningful gains from graph descriptors. Different V2 research studies test **distinct implementations**, not a single unchanged deployed GATE model.
+## Key findings (do not mix experiments)
 
-## Critical methodological disclosures
+| Experiment | Average precision (AP) | Interpretation |
+|---|---:|---|
+| Original synthetic GATE stack | 0.8126 | Below original gradient boosting comparator |
+| Original synthetic gradient boosting | 0.8241 | Better on AP in this comparison |
+| Elliptic, 93 local attributes, matched 3-seed experiment | 0.5282 | Strong tabular baseline |
+| Elliptic, 4 graph descriptors alone, same study | 0.0564 | Weak graph-only baseline |
+| Elliptic, 93 local + 4 graph, same study | 0.5284 | Negligible increment; no reliable graph benefit established |
 
-- The original V1 experiment is **synthetic**; its model was not trained on institutional banking records.
-- V1 engineered graph and temporal descriptors; it did **not** train an LSTM or GNN.
-- The original V1 analysis involved full-graph feature computation before splitting over time and selected a threshold using test labels. Thus the earlier prospective-performance language requires qualification.
-- Original Shapley attribution was restricted to selected features and sampled transactions. It was **not** independent validation of every alert or of investigators' ability to use explanations.
-- V2 public Bitcoin benchmark work is retrospective and exploratory, including previously inspected test periods.
-- No U.S. bank pilot, real-time deployment, verified SAR outcomes, reduction in false-alert workload, or operating-cost savings have been demonstrated.
-- V2 code and source artifacts from distinct experiments need a dataset/provenance check for full independent reproduction.
+All AP values above are specific to their stated experimental conditions. The original graph statistics were computed on the full graph before the temporal split, and the original optimal threshold was selected on the test labels. Version 2.0 makes these limitations explicit; it does **not** retroactively repair the original results. Real-data experiments used previously examined partitions and are **exploratory**, not independent confirmatory replications.
 
-## Repository organization
+## Repository map
 
-- `src/`, `data/`, `results/`, `figures/`: **Original V1 synthetic prototype**, retained for research traceability
-- `docs/GATE_Model_White_Paper.pdf`: original historical V1 paper, not current scientific conclusion
-- `docs/GATE_Version_2_0_Manuscript_TEXT.md`: text copy of the final November 12 V2 manuscript
-- `V2_RESEARCH_SUMMARY.md`: updated research summary and next steps
-- `CHANGELOG.md`: version history
+- `docs/GATE_Version_2_0_Manuscript_2026-11-12.pdf` — current scientific statement and limitations.
+- `v2/` — Version 2.0 research notes and selected historical experiment scripts/results, **not a turnkey, end-to-end reproduction of every reported figure**.
+- `src/` — **original synthetic V1 prototype code**, retained to support transparent comparison. These scripts are *not* the Version 2.0 Elliptic pipeline.
+- `results/`, `figures/`, `data/` — archived V1 outputs and reference files; **not V2 operational evidence**.
+- `docs/GATE_Model_White_Paper.pdf` — archived original white paper; the V2 manuscript supersedes its unqualified interpretations.
+- `legacy/README_v1_original.md` — exact earlier README for historical traceability.
+- `CHANGELOG.md` — record of research and public-documentation changes.
+- `GITHUB_UPDATE_GUIDE.md` — steps to update the existing GitHub repository without deleting its history.
 
-The separately prepared **complete Version 2.0 ZIP** contains selected study scripts/results and the formatted PDF; those assets are not all incorporated into the current repository commit. Do not interpret this README change as a complete GitHub replication release.
+## Reproduction boundary
 
-## Research plans
+The repository preserves the original synthetic pipeline and **selected source scripts and saved outputs** from later exploratory experiments. Some V2 scripts expect separately obtained Elliptic/Elliptic2 benchmark files or intermediate feature caches that are **not redistributed** here. Some outputs were generated from source packages whose complete environments are not archived in this release. Do not claim that running one command will reproduce the entire Version 2.0 paper. Begin with `v2/README.md` and individual experiment reports.
 
-Future work aims to improve chronological evaluation, matched baselines, investigator-oriented explanations and robustness; pursue independent replication; and, where appropriately authorized, evaluate institutional data. These are plans, not completed agreements.
+## Research direction
 
-## Citation
+The planned next steps are (1) independent time-aware replication, (2) matched model and graph-feature evaluations, (3) analyst-oriented explanations supported by verifiable transaction evidence, (4) appropriately authorized institutional/sandbox validation where feasible, and (5) published protocols and limitations. These are future aims rather than completed deployments or partnerships.
 
-Chukwu, B. N. (2026). *GATE: A Graph-Augmented Temporal Ensemble for Explainable Financial-Crime Screening: Empirical reassessment using retrospective Bitcoin benchmarks and controlled graph ablations*. Independent working paper, Version 2.0. https://ssrn.com/abstract=7078198
+## Licensing, data and ethical use
 
-## License
+Existing repository source files retain the repository's MIT license; original third-party datasets may have different licensing terms. No licensed bank records, proprietary customer data, suspicious activity reports, or private reviewer correspondence are included. **Do not use this research prototype for live customer decisions.**
 
-Original source code: MIT. External datasets are subject to their own applicable terms.
+For research details or corrections, open a GitHub issue or consult the manuscript and version history.

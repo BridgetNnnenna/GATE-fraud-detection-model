@@ -1,0 +1,86 @@
+{
+  "date": "2026-10-22",
+  "test_steps": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "bootstrap": "Resampling time steps with replacement; only eight steps, very exploratory",
+  "results": {
+    "graph_minus_base": {
+      "observed_delta_ap": 0.0004324235993586889,
+      "bootstrap_interval_95_percent": [
+        -0.0001340581313991028,
+        0.0012622094704411737
+      ],
+      "bootstrap_iterations": 1000
+    },
+    "sdas_minus_base": {
+      "observed_delta_ap": 0.0,
+      "bootstrap_interval_95_percent": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_iterations": 1000
+    }
+  },
+  "ranked_alerts_on_test": {
+    "baseline_165": {
+      "0.01": {
+        "alerts": 89,
+        "precision": 1.0,
+        "recall": 0.2181372549019608
+      },
+      "0.02": {
+        "alerts": 177,
+        "precision": 0.9717514124293786,
+        "recall": 0.4215686274509804
+      },
+      "0.05": {
+        "alerts": 443,
+        "precision": 0.4469525959367946,
+        "recall": 0.4852941176470588
+      }
+    },
+    "baseline_plus_graph": {
+      "0.01": {
+        "alerts": 89,
+        "precision": 1.0,
+        "recall": 0.2181372549019608
+      },
+      "0.02": {
+        "alerts": 177,
+        "precision": 0.9717514124293786,
+        "recall": 0.4215686274509804
+      },
+      "0.05": {
+        "alerts": 443,
+        "precision": 0.44243792325056436,
+        "recall": 0.4803921568627451
+      }
+    },
+    "baseline_plus_sdas": {
+      "0.01": {
+        "alerts": 89,
+        "precision": 1.0,
+        "recall": 0.2181372549019608
+      },
+      "0.02": {
+        "alerts": 177,
+        "precision": 0.9717514124293786,
+        "recall": 0.4215686274509804
+      },
+      "0.05": {
+        "alerts": 443,
+        "precision": 0.4469525959367946,
+        "recall": 0.4852941176470588
+      }
+    }
+  },
+  "warning": "Current-step graph / SDAS derived from full within-step network; no real-time prediction claims. Capacity rankings use test-set global sorting, not prospective operational thresholds."
+}

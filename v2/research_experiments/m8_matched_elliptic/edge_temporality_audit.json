@@ -1,0 +1,9 @@
+{
+  "num_edges": 234355,
+  "same_step_edges": 234355,
+  "cross_step_edges": 0,
+  "source_step_gt_target": 0,
+  "source_step_lt_target": 0,
+  "unknown_steps": 0,
+  "note": "No per-transaction event timestamp within each 2-week snapshot; same-step edges cannot be assumed available at transaction arrival."
+}

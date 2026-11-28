@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the Version 2.0 working paper when using or discussing these research materials."
+title: "GATE: A Graph-Augmented Temporal Ensemble for Explainable Financial-Crime Screening"
+authors:
+  - family-names: Chukwu
+    given-names: Bridget Nnenna
+version: "2.0"
+date-released: 2026-11-12
+url: "https://ssrn.com/abstract=7078198"
+repository-code: "https://github.com/BridgetNnnenna/GATE-fraud-detection-model"
+abstract: "Exploratory reassessment using retrospective Bitcoin benchmarks and controlled graph ablations."

@@ -1,0 +1,11 @@
+{
+  "comparison": "plus_graph_sdas_172_GATE_temporal_stack minus original_165_GATE_temporal_stack",
+  "resampling_unit": "time_step",
+  "n_steps": 8,
+  "n_replicates": 1000,
+  "percentile_95": [
+    -0.007826018402694737,
+    0.002157450165434907
+  ],
+  "observed_diff": -0.0026198385377272926
+}

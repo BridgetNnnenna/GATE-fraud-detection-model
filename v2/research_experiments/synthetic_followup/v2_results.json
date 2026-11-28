@@ -1,0 +1,55 @@
+{
+  "purpose": "Illustrative new synthetic V2 benchmark, NOT a reproduction of the V1 results or a production readiness claim",
+  "dataset": {
+    "rows": 25000,
+    "fraud_count": 300,
+    "accounts": 2500,
+    "split_train": 15000,
+    "split_validation": 5000,
+    "split_test": 5000,
+    "test_fraud_count": 60
+  },
+  "method": "Fixed random seed; causal streaming temporal and directed-graph summary features (prior events only); identical estimator across four ablations; thresholds selected only on validation period. Note: simulated ring structure and labels simplify reality.",
+  "results": {
+    "tabular": {
+      "features": 15,
+      "validation_chosen_threshold": 0.2,
+      "test_roc_auc": 0.8610053981106612,
+      "test_pr_auc": 0.3249533756211823,
+      "test_precision": 0.41025641025641024,
+      "test_recall": 0.26666666666666666,
+      "test_f1": 0.32323232323232326,
+      "test_alerts": 39
+    },
+    "tabular_temporal": {
+      "features": 18,
+      "validation_chosen_threshold": 0.3,
+      "test_roc_auc": 0.8659041835357625,
+      "test_pr_auc": 0.331259158998578,
+      "test_precision": 0.4827586206896552,
+      "test_recall": 0.23333333333333334,
+      "test_f1": 0.3146067415730337,
+      "test_alerts": 29
+    },
+    "tabular_graph": {
+      "features": 20,
+      "validation_chosen_threshold": 0.15,
+      "test_roc_auc": 0.8782371794871795,
+      "test_pr_auc": 0.30537543290852287,
+      "test_precision": 0.29508196721311475,
+      "test_recall": 0.3,
+      "test_f1": 0.2975206611570248,
+      "test_alerts": 61
+    },
+    "combined": {
+      "features": 23,
+      "validation_chosen_threshold": 0.225,
+      "test_roc_auc": 0.8630701754385965,
+      "test_pr_auc": 0.32924807039107956,
+      "test_precision": 0.4418604651162791,
+      "test_recall": 0.31666666666666665,
+      "test_f1": 0.36893203883495146,
+      "test_alerts": 43
+    }
+  }
+}

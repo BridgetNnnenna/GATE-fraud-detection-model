@@ -1,0 +1,105 @@
+[
+  {
+    "source_archive": "GATE_M8_Matched_Elliptic_Ablation_2026-10-22.zip",
+    "included_files": [
+      "v2/research_experiments/m8_matched_elliptic/paired_uncertainty.py",
+      "v2/research_experiments/m8_matched_elliptic/edge_temporality_audit.json",
+      "v2/research_experiments/m8_matched_elliptic/RESEARCH_REPORT.md",
+      "v2/research_experiments/m8_matched_elliptic/precision_check.py",
+      "v2/research_experiments/m8_matched_elliptic/matched_results.csv",
+      "v2/research_experiments/m8_matched_elliptic/reconcile_and_ablate.py",
+      "v2/research_experiments/m8_matched_elliptic/paired_uncertainty.json",
+      "v2/research_experiments/m8_matched_elliptic/methods.json"
+    ],
+    "omitted": "large cached intermediate arrays, raw benchmarks, logs, serialized model objects"
+  },
+  {
+    "source_archive": "GATE_M9_Chronological_Stack_2026-11-03.zip",
+    "included_files": [
+      "v2/research_experiments/m9_chronological_stack/by_step_test.csv",
+      "v2/research_experiments/m9_chronological_stack/exploratory_block_bootstrap.json",
+      "v2/research_experiments/m9_chronological_stack/analyze_m9.py",
+      "v2/research_experiments/m9_chronological_stack/metrics.csv",
+      "v2/research_experiments/m9_chronological_stack/run_metadata.json",
+      "v2/research_experiments/m9_chronological_stack/topk_labeled_only.csv",
+      "v2/research_experiments/m9_chronological_stack/posthoc_uncertainty.json",
+      "v2/research_experiments/m9_chronological_stack/split_label_prevalence.csv",
+      "v2/research_experiments/m9_chronological_stack/RESEARCH_REPORT.md",
+      "v2/research_experiments/m9_chronological_stack/PROTOCOL.md",
+      "v2/research_experiments/m9_chronological_stack/run_m9.py"
+    ],
+    "omitted": "large cached intermediate arrays, raw benchmarks, logs, serialized model objects"
+  },
+  {
+    "source_archive": "GATE_V2_optimized_multiseed_8runs.zip",
+    "included_files": [
+      "v2/research_experiments/synthetic_followup/gate_v2_experiment.py",
+      "v2/research_experiments/synthetic_followup/README_AUDIT.md",
+      "v2/research_experiments/synthetic_followup/OPTIMIZED_MULTISEED_REPORT.md",
+      "v2/research_experiments/synthetic_followup/MULTISEED_PARTIAL_REPORT.md",
+      "v2/research_experiments/synthetic_followup/multiseed_partial_comparison.csv",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_42.json",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_44.csv",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_66.csv",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_44.json",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_33.csv",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_11.json",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_42.csv",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_11.csv",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_22.json",
+      "v2/research_experiments/synthetic_followup/optimized_8seed_details.csv",
+      "v2/research_experiments/synthetic_followup/optimized_8seed_summary.csv",
+      "v2/research_experiments/synthetic_followup/v2_ablation_results.csv",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_66.json",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_22.csv",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_77.json",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_77.csv",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_33.json",
+      "v2/research_experiments/synthetic_followup/v2_results.json",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_comparison.csv",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_results.json",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_55.json",
+      "v2/research_experiments/synthetic_followup/v2_graph_score_seed_55.csv",
+      "v2/research_experiments/synthetic_followup/optimized_8seed_statistics.json",
+      "v2/research_experiments/synthetic_followup/gate_v2_multiseed_optimized.py",
+      "v2/research_experiments/synthetic_followup/gate_v2_graph_multiseed.py",
+      "v2/research_experiments/synthetic_followup/gate_v2_graph_score.py"
+    ],
+    "omitted": "large cached intermediate arrays, raw benchmarks, logs, serialized model objects"
+  },
+  {
+    "source_archive": "GATE_M11_Elliptic2_Research_Starter_2026-11-03.zip",
+    "included_files": [
+      "v2/research_experiments/elliptic2_starter/M11_Kaggle_Runbook.ipynb",
+      "v2/research_experiments/elliptic2_starter/audit_elliptic2.py",
+      "v2/research_experiments/elliptic2_starter/README.md",
+      "v2/research_experiments/elliptic2_starter/run_size_baselines.py",
+      "v2/research_experiments/elliptic2_starter/PROTOCOL.md",
+      "v2/research_experiments/elliptic2_starter/test_audit.py"
+    ],
+    "omitted": "large cached intermediate arrays, raw benchmarks, logs, serialized model objects"
+  },
+  {
+    "source_archive": "GATE_Elliptic_Results_Executed.zip",
+    "included_files": [
+      "v2/research_experiments/elliptic_exploratory/RESULTS_README.md",
+      "v2/research_experiments/elliptic_exploratory/benchmark_run.py",
+      "v2/research_experiments/elliptic_exploratory/evaluate_cached.py",
+      "v2/research_experiments/elliptic_exploratory/methodology.json",
+      "v2/research_experiments/elliptic_exploratory/elliptic_results.csv"
+    ],
+    "omitted": "large cached intermediate arrays, raw benchmarks, logs, serialized model objects"
+  },
+  {
+    "source_archive": "GATE_M11C_Elliptic2_Structure_Baseline/GATE_M11C_Elliptic2_Structural_Benchmark.ipynb",
+    "included_files": [
+      "v2/research_experiments/elliptic2_structure/GATE_M11C_Elliptic2_Structural_Benchmark.ipynb"
+    ]
+  },
+  {
+    "source_archive": "GATE_M11D_Elliptic2_Directed_Patterns_2026-11-04/GATE_M11D_Elliptic2_Directed_Patterns.ipynb",
+    "included_files": [
+      "v2/research_experiments/elliptic2_directed/GATE_M11D_Elliptic2_Directed_Patterns.ipynb"
+    ]
+  }
+]

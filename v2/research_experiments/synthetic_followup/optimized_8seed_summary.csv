@@ -1,0 +1,5 @@
+model,pr_mean,pr_sd,roc_mean,precision_top1_mean
+tabular,0.35055,0.07117,0.87274,0.3825
+tabular_plus_SDAS,0.33775,0.07293,0.87209,0.37
+tabular_plus_graph_primitives,0.33927,0.0861,0.87588,0.38
+tabular_plus_primitives_and_SDAS,0.34125,0.08861,0.87035,0.3725
